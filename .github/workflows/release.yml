@@ -1,0 +1,33 @@
+name: Publication Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v7
+
+      - name: Configurer Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Construire le paquet (.whl et .tar.gz)
+        run: |
+          python -m pip install --upgrade pip
+          pip install build
+          python tools/build_package.py
+
+      - name: Publier la Release GitHub
+        uses: softprops/action-gh-release@v3
+        with:
+          files: dist/*
+          generate_release_notes: true

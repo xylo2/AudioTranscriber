@@ -22,3 +22,12 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.coverage.run]
+source = ["src/audio_transcriber"]
+omit = ["*/__init__.py", "*/tests/*", "*/.venv/*", "*/venv/*"]
+
+[tool.coverage.report]
+fail_under = 85.0
+show_missing = true
+skip_empty = true

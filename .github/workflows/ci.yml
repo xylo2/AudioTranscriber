@@ -5,6 +5,9 @@ on:
     branches: ["main", "master"]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     name: Python ${{ matrix.python-version }} (${{ matrix.os }})
@@ -17,10 +20,10 @@ jobs:
 
     steps:
       - name: Récupérer le dépôt
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configurer Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: "pip"
@@ -30,5 +33,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Exécuter les tests et mesurer la couverture
-        run: python tools/run_tests_clip.py --no-clipboard
+      - name: Exécuter les tests et vérifier la couverture (>= 85 %)
+        run: |
+          python tools/run_tests_clip.py --no-clipboard
+          coverage report --fail-under=85

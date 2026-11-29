@@ -1,6 +1,6 @@
 # audio_transcriber
 
-[![Tests unitaires et couverture](https://github.com/xylo2/AudioTranscriber/actions/workflows/ci.yml/badge.svg)](https://github.com/xylo2/AudioTranscriber/actions/workflows/ci.yml)
+[![Tests unitaires et couverture (>= 85 %)](https://github.com/xylo2/AudioTranscriber/actions/workflows/ci.yml/badge.svg)](https://github.com/xylo2/AudioTranscriber/actions/workflows/ci.yml)
 
 Librairie Python **100 % locale et hors-ligne** de transcription vocale
 (`faster-whisper`) et de distinction multi-interlocuteurs (diarisation légère
@@ -30,6 +30,9 @@ Distribuée sous licence **GNU General Public License v3.0 (GPL-3.0-or-later)**.
 ---
 
 ## Architecture & fichiers principaux
+
+Consultez **[docs/AUDIO_TRANSCRIBER_INTERFACE.md](docs/AUDIO_TRANSCRIBER_INTERFACE.md)**
+pour la spécification complète des signatures, paramètres et contrats de sortie.
 
 Le package est découpé en modules spécialisés dans `src/audio_transcriber/` :
 
@@ -146,7 +149,11 @@ dictionnaire structuré pour une sauvegarde JSON.
 
 ---
 
-## Exécuter les tests unitaires
+## Exécuter les tests unitaires & couverture (>= 85 %)
+
+La CI GitHub Actions exécute automatiquement la suite sur Ubuntu et Windows et
+vérifie un taux de couverture minimal de **85 %** (`coverage report --fail-under=85`) :
 
     python tools/run_tests_clip.py
     python tools/run_tests_clip.py --no-clipboard
+    coverage report --fail-under=85

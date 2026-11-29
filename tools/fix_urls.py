@@ -54,11 +54,11 @@ def _repair_content(text: str) -> Tuple[str, int]:
     total_fixes += n3
 
     ci_url: str = github_base + "/xylo2/AudioTranscriber/actions/workflows/ci.yml"
-    broken_badge: str = f"[![Tests unitaires et couverture]({github_base})]({github_base})"
-    fixed_badge: str = f"[![Tests unitaires et couverture]({ci_url}/badge.svg)]({ci_url})"
-    if broken_badge in text:
-        text = text.replace(broken_badge, fixed_badge)
-        total_fixes += 1
+    badge_re = re.compile(
+        r"\[!\[([^\]]+)\]\(" + re.escape(github_base) + r"\)\]\(" + re.escape(github_base) + r"\)"
+    )
+    text, n4 = badge_re.subn(rf"[![\1]({ci_url}/badge.svg)]({ci_url})", text)
+    total_fixes += n4
     return text, total_fixes
 
 

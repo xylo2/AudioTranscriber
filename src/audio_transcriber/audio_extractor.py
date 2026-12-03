@@ -1,4 +1,5 @@
-# -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Utilisateur_A
 """
 Extraction et sauvegarde de la piste audio d'une vidéo (remux ou WAV).
 

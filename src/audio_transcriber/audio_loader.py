@@ -1,4 +1,5 @@
-# -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Utilisateur_A
 """
 Chargement et décodage de flux audio PCM (WAV, Audacity .aup3, PyAV).
 
@@ -52,6 +53,22 @@ class AudioSignalLoader:
             return AudioSignalLoader._load_aup3(file_path)
         return AudioSignalLoader._load_via_av(file_path)
     @staticmethod
+    def _decode_pcm_bytes(frames: bytes, sampwidth: int) -> np.ndarray | None:
+        """Convertit des octets PCM 8/16/24/32 bits en tableau float32 1D."""
+        if sampwidth == 1:
+            return (np.frombuffer(frames, dtype=np.uint8).astype(np.float32) - 128.0) / 128.0
+        if sampwidth == 2:
+            return np.frombuffer(frames, dtype=np.int16).astype(np.float32) / 32768.0
+        if sampwidth == 3:
+            raw_u8 = np.frombuffer(frames, dtype=np.uint8).reshape(-1, 3)
+            sign = np.where(raw_u8[:, 2] & 0x80, 0xFF, 0x00).astype(np.uint8)
+            padded = np.column_stack([raw_u8, sign]).ravel()
+            return np.frombuffer(padded.tobytes(), dtype="<i4").astype(np.float32) / 8388608.0
+        if sampwidth == 4:
+            return np.frombuffer(frames, dtype=np.int32).astype(np.float32) / 2147483648.0
+        return None
+
+    @staticmethod
     def _load_wav(file_path: str) -> Tuple[np.ndarray, int]:
         """Décode un fichier WAV PCM 8, 16, 24 ou 32 bits en matrice float32."""
         try:
@@ -62,18 +79,8 @@ class AudioSignalLoader:
                 frames: bytes = wf.readframes(wf.getnframes())
             if not frames:
                 return np.zeros((0, channels), dtype=np.float32), rate
-            if sampwidth == 1:
-                arr = (np.frombuffer(frames, dtype=np.uint8).astype(np.float32) - 128.0) / 128.0
-            elif sampwidth == 2:
-                arr = np.frombuffer(frames, dtype=np.int16).astype(np.float32) / 32768.0
-            elif sampwidth == 3:
-                raw_u8 = np.frombuffer(frames, dtype=np.uint8).reshape(-1, 3)
-                sign = np.where(raw_u8[:, 2] & 0x80, 0xFF, 0x00).astype(np.uint8)
-                padded = np.column_stack([raw_u8, sign]).ravel()
-                arr = np.frombuffer(padded.tobytes(), dtype="<i4").astype(np.float32) / 8388608.0
-            elif sampwidth == 4:
-                arr = np.frombuffer(frames, dtype=np.int32).astype(np.float32) / 2147483648.0
-            else:
+            arr = AudioSignalLoader._decode_pcm_bytes(frames, sampwidth)
+            if arr is None:
                 return np.zeros((0, channels), dtype=np.float32), rate
             usable: int = (arr.size // channels) * channels
             return arr[:usable].reshape(-1, channels), rate

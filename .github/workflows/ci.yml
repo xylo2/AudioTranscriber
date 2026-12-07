@@ -37,3 +37,16 @@ jobs:
         run: |
           python tools/run_tests_clip.py --no-clipboard
           coverage report --fail-under=85
+
+      - name: Exporter le taux de couverture
+        if: runner.os == 'Linux' && matrix.python-version == '3.12' && github.ref == 'refs/heads/main'
+        run: |
+          python -c "import coverage; c=coverage.Coverage(); c.load(); open('coverage.txt', 'w', encoding='utf-8').write(f'{c.report(show_missing=False):.1f}%')"
+
+      - name: Publier l'artefact de couverture
+        if: runner.os == 'Linux' && matrix.python-version == '3.12' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-pct
+          path: coverage.txt
+          retention-days: 30

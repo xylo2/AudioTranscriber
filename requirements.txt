@@ -1,4 +1,4 @@
-faster-whisper>=1.0.3
+faster-whisper>=1.2.1
 numpy>=1.26.0
 build>=1.2.1
 tests-runner @ git+https://github.com/xylo2/AudioTranscriber.git

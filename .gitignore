@@ -28,3 +28,5 @@ coverage.txt
 .DS_Store
 Thumbs.db
 *.tmp
+ci_report.txt
+ci_coverage.txt

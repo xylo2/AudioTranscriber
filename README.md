@@ -1,6 +1,6 @@
 # audio_transcriber
 
-[![Tests unitaires et couverture (>= 85 %)](https://github.com/xylo2/AudioTranscriber/actions/workflows/ci.yml/badge.svg)](https://github.com/xylo2/AudioTranscriber/actions/workflows/ci.yml)
+[![Tests unitaires et couverture (>= 85 %)](https://github.com/xylo2/AudioTranscriber/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xylo2/AudioTranscriber/actions/workflows/ci.yml)
 
 Librairie Python **100 % locale et hors-ligne** de transcription vocale
 (`faster-whisper`) et de distinction multi-interlocuteurs (diarisation légère
